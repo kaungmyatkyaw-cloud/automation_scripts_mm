@@ -13,6 +13,10 @@ TRUNCATE TABLE customer_groups;
 INSERT INTO bi_database.customer_groups
 SELECT * FROM `das-db`.customer_groups;
 
+TRUNCATE TABLE sales_people;
+INSERT INTO bi_database.sales_people 
+SELECT * FROM `das-db`.sales_people ;
+
 TRUNCATE TABLE bi_database.fact_saless;
 
 -- Part 1: INSERT Invoice Sales
