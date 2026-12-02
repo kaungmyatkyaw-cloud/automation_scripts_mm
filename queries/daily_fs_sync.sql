@@ -123,7 +123,6 @@ INNER JOIN `das-db`.sales_invoices si
 SET fs.sales_person_id = si.sales_person_id
 WHERE fs.sales_person_id IS NULL;
 
--- Backfill from pos_checkout_invoice_payments
 UPDATE bi_database.fact_saless fs
 INNER JOIN `das-db`.pos_checkout_invoice_payments pos 
     ON fs.source_header_id = pos.id
