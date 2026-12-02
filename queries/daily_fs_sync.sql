@@ -548,6 +548,13 @@ JOIN `das-db`.businesses b
   ON b.id = fs.business_id 
 SET fs.business_name = b.name;
 
+UPDATE fact_saless fs
+JOIN `das-db`.warehouses w 
+  ON w.id = fs.warehouse_id
+ AND w.business_id = fs.business_id
+SET fs.warehouse_name = w.name;
+
+
 UPDATE fact_saless
 SET margin_pct = CASE 
     WHEN net_amount IS NOT NULL AND net_amount > 0 
@@ -565,6 +572,10 @@ SELECT * FROM `das-db`.customers;
 TRUNCATE TABLE customer_groups;
 INSERT INTO bi_database.customer_groups
 SELECT * FROM `das-db`.customer_groups;
+
+TRUNCATE TABLE warehouses;
+INSERT INTO bi_database.warehouses
+SELECT * FROM `das-db`.warehouses;
 -- ################################################################################
 ## ETL SCRIPT COMPLETED HERE
 -- ################################################################################
