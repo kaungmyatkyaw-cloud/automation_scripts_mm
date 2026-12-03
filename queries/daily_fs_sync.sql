@@ -152,12 +152,6 @@ JOIN `das-db`.warehouses w
 SET fs.warehouse_name = w.name;
 
 UPDATE fact_saless fs
-JOIN `das-db`.warehouses w
-  ON w.id = fs.warehouse_id 
- AND w.business_id = fs.business_id
-SET fs.warehouse_name = w.name;
-
-UPDATE fact_saless fs
 JOIN `das-db`.customers c 
   ON c.id = fs.customer_id 
  AND c.business_id = fs.business_id
