@@ -1,4 +1,4 @@
-CREATE OR REPLACE VIEW bi_database.vw_shwezay_all_stores_inventory AS
+CREATE OR REPLACE VIEW bi_database.vw_shwezay_all_stores_inventory_v AS
 -- 1. ShweZay NPT
 SELECT
     'ShweZay NPT' AS store_name,

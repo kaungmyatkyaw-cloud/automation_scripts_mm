@@ -16,6 +16,8 @@ import pandas as pd
 import pymysql
 from dotenv import load_dotenv
 from google.oauth2.service_account import Credentials
+from pathlib import Path
+from dotenv import load_dotenv
 
 # ==========================================
 # 0. INITIAL SETTINGS & ENVIRONMENT SETUP
@@ -24,12 +26,18 @@ warnings.filterwarnings("ignore", category=UserWarning, module="pandas")
 warnings.filterwarnings("ignore", category=UserWarning, module="pandas.io.sql")
 load_dotenv()
 
-CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+CURRENT_DIR = Path(__file__).resolve().parent
+ENV_FILE_PATH = CURRENT_DIR.parent / ".env"
+
+if not ENV_FILE_PATH.exists():
+    raise FileNotFoundError(f"❌ .env file not found at: {ENV_FILE_PATH}")
+
+load_dotenv(dotenv_path=ENV_FILE_PATH, override=True)
 
 # MySQL Configuration
 DB_HOST = os.getenv("BI_DB_HOST", "")
 DB_PORT = int(os.getenv("BI_DB_PORT", 25060))
-DB_USER = os.getenv("BI_DB_USER", "kmkyaw")
+DB_USER = os.getenv("BI_DB_USER", "kgmyatkyaw")
 DB_PASS = os.getenv("BI_DB_PASS", "")
 DB_NAME = os.getenv("BI_DB_NAME", "bi_database")
 
@@ -97,10 +105,10 @@ def get_receivers_for_branch(branch_env_key: str) -> list:
 # HELPER FUNCTION: GET MYSQL QUERY FROM VIEW
 # ==========================================
 def get_replenishment_query(business_id: str) -> str:
-    """Queries directly from the optimized view vw_shwezay_all_stores_inventory"""
+    """Queries directly from the optimized view vw_shwezay_all_stores_inventory_v"""
     return f"""
     SELECT * 
-    FROM vw_shwezay_all_stores_inventory 
+    FROM vw_shwezay_all_stores_inventory_v 
     WHERE business_id = '{business_id}'
     ORDER BY weekly_revenue_loss DESC;
     """

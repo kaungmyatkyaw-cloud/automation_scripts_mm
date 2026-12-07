@@ -29,11 +29,11 @@ else:
 # 1. CONFIGURATIONS FROM .ENV
 # ==========================================
 DB_CONFIG = {
-    'user': os.getenv('MYSQL_USERNAME_DAS') or os.getenv('BI_DB_USER'),
-    'password': os.getenv('MYSQL_PASSWORD_DAS') or os.getenv('BI_DB_PASS'),
-    'host': os.getenv('MYSQL_HOSTNAME_DAS') or os.getenv('BI_DB_HOST'),
-    'port': int(os.getenv('MYSQL_PORT_DAS') or os.getenv('BI_DB_PORT') or 25060),
-    'database': os.getenv('BI_DB_NAME', 'bi_database'),
+    'user': os.getenv('BI_DB_USER'),
+    'password': os.getenv('BI_DB_PASS'),
+    'host': os.getenv('BI_DB_HOST'),
+    'port': int(os.getenv('BI_DB_PORT') or 25060),
+    'database': os.getenv('DAS_DB_NAME', 'das-db'),
     'use_pure': True,
     'ssl_disabled': False
 }
