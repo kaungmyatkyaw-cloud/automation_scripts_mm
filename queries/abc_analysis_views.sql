@@ -7,7 +7,7 @@ WITH product_sales AS (
     SELECT 
         fs.business_id,
         fs.business_name,
-        COALESCE(fs.product_name, fs.master_product_name, 'Unassigned Product') AS product_name,
+        COALESCE(fs.product_name, 'Unassigned Product') AS product_name,
         SUM(fs.quantity) AS total_quantity,
         SUM(fs.net_amount) AS total_revenue
     FROM bi_database.fact_saless fs
@@ -22,7 +22,7 @@ WITH product_sales AS (
     GROUP BY 
         fs.business_id,
         fs.business_name,
-        COALESCE(fs.product_name, fs.master_product_name, 'Unassigned Product')
+        COALESCE(fs.product_name, 'Unassigned Product')
 ),
 ranked_sales AS (
     -- Step 2: Cumulative Sum & Grand Total တွက်ချက်ခြင်း
@@ -62,7 +62,7 @@ WITH product_sales AS (
         fs.business_name,
         fs.branch_id,
         fs.branch_name,
-        COALESCE(fs.product_name, fs.master_product_name, 'Unassigned Product') AS product_name,
+        COALESCE(fs.product_name, 'Unassigned Product') AS product_name,
         SUM(fs.quantity) AS total_quantity,
         SUM(fs.net_amount) AS total_revenue
     FROM bi_database.fact_saless fs
@@ -76,7 +76,7 @@ WITH product_sales AS (
         fs.business_name,
         fs.branch_id,
         fs.branch_name,
-        COALESCE(fs.product_name, fs.master_product_name, 'Unassigned Product')
+        COALESCE(fs.product_name, 'Unassigned Product') AS product_name
 ),
 ranked_sales AS (
     -- Step 2: M-Kitchen အတွက် Cumulative Revenue & Grand Total Revenue တွက်ချက်ခြင်း
@@ -120,7 +120,7 @@ WITH product_sales AS (
         fs.business_name,
         fs.branch_id,
         fs.branch_name,
-        COALESCE(fs.product_name, fs.master_product_name, 'Unassigned Product') AS product_name,
+        COALESCE(fs.product_name, 'Unassigned Product') AS product_name,
         SUM(fs.quantity) AS total_quantity,
         SUM(fs.net_amount) AS total_revenue
     FROM bi_database.fact_saless fs
@@ -133,7 +133,7 @@ WITH product_sales AS (
         fs.business_name,
         fs.branch_id,
         fs.branch_name,
-        COALESCE(fs.product_name, fs.master_product_name, 'Unassigned Product')
+        COALESCE(fs.product_name, 'Unassigned Product') AS product_name
 ),
 ranked_sales AS (
     -- Step 2: M-Kitchen အတွက် Cumulative Revenue & Grand Total Revenue တွက်ချက်ခြင်း
