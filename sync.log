@@ -242,3 +242,35 @@ Missing IDs found in Target: 9
 Fetching and syncing missing IDs...
 All missing IDs successfully synchronized!
 Incremental sync and reconciliation completed successfully!
+Connecting to Source and Target databases...
+Last synced date in Target: 2026-12-03
+Found 0 rows to sync from Source based on date.
+Performing reconciliation check between Source and Target IDs...
+Reconciliation Status -> Source Total IDs: 0 | Target Total IDs: 309884
+Missing IDs found in Target: 0
+Target is 100% in sync with Source. No missing records.
+Incremental sync and reconciliation completed successfully!
+Connecting to Source and Target databases...
+Last synced date in Target: 2026-12-03
+Found 0 rows to sync from Source based on date.
+Performing reconciliation check between Source and Target IDs...
+Reconciliation Status -> Source Total IDs: 0 | Target Total IDs: 309884
+Missing IDs found in Target: 0
+Target is 100% in sync with Source. No missing records.
+Incremental sync and reconciliation completed successfully!
+Connecting to Source and Target databases...
+Last synced date in Target: 2026-12-03
+Incremental sync failed: (pymysql.err.OperationalError) (1045, "Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+Connecting to Source and Target databases...
+Last synced date in Target: 2026-12-03
+Incremental sync failed: (pymysql.err.OperationalError) (1045, "Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)")
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+Connecting to Source and Target databases...
+Last synced date in Target: 2026-12-03
+Found 0 rows to sync from Source based on date.
+Performing reconciliation check between Source and Target IDs...
+Reconciliation Status -> Source Total IDs: 0 | Target Total IDs: 309884
+Missing IDs found in Target: 0
+Target is 100% in sync with Source. No missing records.
+Incremental sync and reconciliation completed successfully!

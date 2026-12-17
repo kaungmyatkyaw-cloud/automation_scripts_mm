@@ -74,7 +74,7 @@ if not os.path.exists(SERVICE_ACCOUNT_FILE):
     SERVICE_ACCOUNT_FILE = os.path.join(base_dir, 'mysql-to-sheet-502710-a1c9868da055.json')
 
 # ==========================================
-# 2. SQL QUERY (Querying from View vw_receivables_aging)
+# 2. SQL QUERYS (Querying from View vw_receivables_aging)
 # ==========================================
 SQL_QUERY = """
 SELECT 

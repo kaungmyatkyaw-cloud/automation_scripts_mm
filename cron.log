@@ -3223,3 +3223,525 @@ Running etl_purchase_bi.py...
 ==================================================
 Pipeline completed successfully at Fri Nov 13 02:02:39 UTC 2026!
 ==================================================
+==================================================
+Starting Daily BI Database Pipeline: Fri Dec  4 02:00:01 UTC 2026
+==================================================
+[SUCCESS] Daily FS Sync SQL executed successfully!
+Running update_products_in_db.py...
+Starting batch update from ID 1 to 500000 (Chunk Size: 5000)...
+[Success] Chunk (1 to 5000) processed in 0.07s | Rows Updated: 0
+[Success] Chunk (5001 to 10000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (10001 to 15000) processed in 0.12s | Rows Updated: 0
+[Success] Chunk (15001 to 20000) processed in 0.08s | Rows Updated: 0
+[Success] Chunk (20001 to 25000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (25001 to 30000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (30001 to 35000) processed in 0.02s | Rows Updated: 0
+[Success] Chunk (35001 to 40000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (40001 to 45000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (45001 to 50000) processed in 0.09s | Rows Updated: 0
+[Success] Chunk (50001 to 55000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (55001 to 60000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (60001 to 65000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (65001 to 70000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (70001 to 75000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (75001 to 80000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (80001 to 85000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (85001 to 90000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (90001 to 95000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (95001 to 100000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (100001 to 105000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (105001 to 110000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (110001 to 115000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (115001 to 120000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (120001 to 125000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (125001 to 130000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (130001 to 135000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (135001 to 140000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (140001 to 145000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (145001 to 150000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (150001 to 155000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (155001 to 160000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (160001 to 165000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (165001 to 170000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (170001 to 175000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (175001 to 180000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (180001 to 185000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (185001 to 190000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (190001 to 195000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (195001 to 200000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (200001 to 205000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (205001 to 210000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (210001 to 215000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (215001 to 220000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (220001 to 225000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (225001 to 230000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (230001 to 235000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (235001 to 240000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (240001 to 245000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (245001 to 250000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (250001 to 255000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (255001 to 260000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (260001 to 265000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (265001 to 270000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (270001 to 275000) processed in 0.08s | Rows Updated: 0
+[Success] Chunk (275001 to 280000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (280001 to 285000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (285001 to 290000) processed in 0.07s | Rows Updated: 0
+[Success] Chunk (290001 to 295000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (295001 to 300000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (300001 to 305000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (305001 to 310000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (310001 to 315000) processed in 0.07s | Rows Updated: 0
+[Success] Chunk (315001 to 320000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (320001 to 325000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (325001 to 330000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (330001 to 335000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (335001 to 340000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (340001 to 345000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (345001 to 350000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (350001 to 355000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (355001 to 360000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (360001 to 365000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (365001 to 370000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (370001 to 375000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (375001 to 380000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (380001 to 385000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (385001 to 390000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (390001 to 395000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (395001 to 400000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (400001 to 405000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (405001 to 410000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (410001 to 415000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (415001 to 420000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (420001 to 425000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (425001 to 430000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (430001 to 435000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (435001 to 440000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (440001 to 445000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (445001 to 450000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (450001 to 455000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (455001 to 460000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (460001 to 465000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (465001 to 470000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (470001 to 475000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (475001 to 480000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (480001 to 485000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (485001 to 490000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (490001 to 495000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (495001 to 500000) processed in 0.00s | Rows Updated: 0
+
+All batch updates completed successfully!
+Database connection closed.
+Traceback (most recent call last):
+  File "<string>", line 20, in <module>
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/cursor_cext.py", line 319, in _execute_iter
+    if not self.nextset():
+           ^^^^^^^^^^^^^^
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/cursor_cext.py", line 636, in nextset
+    if not self._cnx.next_result():
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 520, in next_result
+    return self._cmysql.next_result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_mysql_connector.MySQLInterfaceError: Unknown column 'fs.master_product_name' in 'field list'
+Running etl_master_catalog.py...
+2026-12-04 03:24:42,797 [INFO] Master catalog ETL sync process started...
+2026-12-04 03:24:42,813 [INFO] Table `bi_master_catalog` successfully truncated.
+2026-12-04 03:24:54,258 [INFO] Master catalog successfully loaded with 22409 records.
+2026-12-04 03:24:54,258 [INFO] Creating business unit catalog views...
+2026-12-04 03:24:54,480 [INFO] Catalog views successfully created (`vw_bi_catalog_m_kitchen`, `vw_bi_catalog_m_trading`, `vw_bi_catalog_shwezay`).
+2026-12-04 03:24:54,481 [INFO] Master catalog ETL sync process completed successfully.
+2026-12-04 03:24:54,481 [INFO] Database connection closed.
+Running etl_purchase_bi.py...
+2026-12-04 03:24:54,650 [INFO] ETL sync process started...
+2026-12-04 03:24:54,971 [INFO] Table `bi_daily_purchase_records` successfully truncated.
+2026-12-04 03:24:56,571 [INFO] Master table successfully loaded with 26831 records.
+2026-12-04 03:24:56,572 [INFO] Creating business unit views...
+2026-12-04 03:24:56,599 [INFO] Views successfully created (`vw_bi_purchase_m_kitchen`, `vw_bi_purchase_m_trading`, `vw_bi_purchase_shwezay`).
+2026-12-04 03:24:56,600 [INFO] ETL sync process completed successfully.
+2026-12-04 03:24:56,600 [INFO] Database connection closed.
+==================================================
+Pipeline completed successfully at Fri Dec  4 03:24:56 UTC 2026!
+==================================================
+==================================================
+Starting Daily BI Database Pipeline: Sat Dec  5 02:00:01 UTC 2026
+==================================================
+[SUCCESS] Daily FS Sync SQL executed successfully!
+Running update_products_in_db.py...
+Starting batch update from ID 1 to 500000 (Chunk Size: 5000)...
+[Success] Chunk (1 to 5000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (5001 to 10000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (10001 to 15000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (15001 to 20000) processed in 0.04s | Rows Updated: 0
+[Success] Chunk (20001 to 25000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (25001 to 30000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (30001 to 35000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (35001 to 40000) processed in 0.22s | Rows Updated: 0
+[Success] Chunk (40001 to 45000) processed in 0.12s | Rows Updated: 0
+[Success] Chunk (45001 to 50000) processed in 0.08s | Rows Updated: 0
+[Success] Chunk (50001 to 55000) processed in 0.14s | Rows Updated: 0
+[Success] Chunk (55001 to 60000) processed in 0.14s | Rows Updated: 0
+[Success] Chunk (60001 to 65000) processed in 0.08s | Rows Updated: 0
+[Success] Chunk (65001 to 70000) processed in 0.09s | Rows Updated: 0
+[Success] Chunk (70001 to 75000) processed in 0.15s | Rows Updated: 0
+[Success] Chunk (75001 to 80000) processed in 0.07s | Rows Updated: 0
+[Success] Chunk (80001 to 85000) processed in 0.09s | Rows Updated: 0
+[Success] Chunk (85001 to 90000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (90001 to 95000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (95001 to 100000) processed in 0.13s | Rows Updated: 0
+[Success] Chunk (100001 to 105000) processed in 0.12s | Rows Updated: 0
+[Success] Chunk (105001 to 110000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (110001 to 115000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (115001 to 120000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (120001 to 125000) processed in 0.08s | Rows Updated: 0
+[Success] Chunk (125001 to 130000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (130001 to 135000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (135001 to 140000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (140001 to 145000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (145001 to 150000) processed in 0.07s | Rows Updated: 0
+[Success] Chunk (150001 to 155000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (155001 to 160000) processed in 0.07s | Rows Updated: 0
+[Success] Chunk (160001 to 165000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (165001 to 170000) processed in 0.09s | Rows Updated: 0
+[Success] Chunk (170001 to 175000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (175001 to 180000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (180001 to 185000) processed in 0.11s | Rows Updated: 0
+[Success] Chunk (185001 to 190000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (190001 to 195000) processed in 0.09s | Rows Updated: 0
+[Success] Chunk (195001 to 200000) processed in 0.09s | Rows Updated: 0
+[Success] Chunk (200001 to 205000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (205001 to 210000) processed in 0.09s | Rows Updated: 0
+[Success] Chunk (210001 to 215000) processed in 0.07s | Rows Updated: 0
+[Success] Chunk (215001 to 220000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (220001 to 225000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (225001 to 230000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (230001 to 235000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (235001 to 240000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (240001 to 245000) processed in 0.09s | Rows Updated: 0
+[Success] Chunk (245001 to 250000) processed in 0.10s | Rows Updated: 0
+[Success] Chunk (250001 to 255000) processed in 0.08s | Rows Updated: 0
+[Success] Chunk (255001 to 260000) processed in 0.07s | Rows Updated: 0
+[Success] Chunk (260001 to 265000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (265001 to 270000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (270001 to 275000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (275001 to 280000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (280001 to 285000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (285001 to 290000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (290001 to 295000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (295001 to 300000) processed in 0.07s | Rows Updated: 0
+[Success] Chunk (300001 to 305000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (305001 to 310000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (310001 to 315000) processed in 0.05s | Rows Updated: 0
+[Success] Chunk (315001 to 320000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (320001 to 325000) processed in 0.06s | Rows Updated: 0
+[Success] Chunk (325001 to 330000) processed in 0.01s | Rows Updated: 0
+[Success] Chunk (330001 to 335000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (335001 to 340000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (340001 to 345000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (345001 to 350000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (350001 to 355000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (355001 to 360000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (360001 to 365000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (365001 to 370000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (370001 to 375000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (375001 to 380000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (380001 to 385000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (385001 to 390000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (390001 to 395000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (395001 to 400000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (400001 to 405000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (405001 to 410000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (410001 to 415000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (415001 to 420000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (420001 to 425000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (425001 to 430000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (430001 to 435000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (435001 to 440000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (440001 to 445000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (445001 to 450000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (450001 to 455000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (455001 to 460000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (460001 to 465000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (465001 to 470000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (470001 to 475000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (475001 to 480000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (480001 to 485000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (485001 to 490000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (490001 to 495000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (495001 to 500000) processed in 0.00s | Rows Updated: 0
+
+All batch updates completed successfully!
+Database connection closed.
+Traceback (most recent call last):
+  File "<string>", line 20, in <module>
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/cursor_cext.py", line 319, in _execute_iter
+    if not self.nextset():
+           ^^^^^^^^^^^^^^
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/cursor_cext.py", line 636, in nextset
+    if not self._cnx.next_result():
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 520, in next_result
+    return self._cmysql.next_result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_mysql_connector.MySQLInterfaceError: Unknown column 'fs.master_product_name' in 'field list'
+Running etl_master_catalog.py...
+2026-12-05 03:26:51,820 [INFO] Master catalog ETL sync process started...
+2026-12-05 03:26:51,834 [INFO] Table `bi_master_catalog` successfully truncated.
+2026-12-05 03:26:56,265 [INFO] Master catalog successfully loaded with 22409 records.
+2026-12-05 03:26:56,265 [INFO] Creating business unit catalog views...
+2026-12-05 03:26:56,302 [INFO] Catalog views successfully created (`vw_bi_catalog_m_kitchen`, `vw_bi_catalog_m_trading`, `vw_bi_catalog_shwezay`).
+2026-12-05 03:26:56,303 [INFO] Master catalog ETL sync process completed successfully.
+2026-12-05 03:26:56,303 [INFO] Database connection closed.
+Running etl_purchase_bi.py...
+2026-12-05 03:26:56,461 [INFO] ETL sync process started...
+2026-12-05 03:26:56,469 [INFO] Table `bi_daily_purchase_records` successfully truncated.
+2026-12-05 03:26:58,304 [INFO] Master table successfully loaded with 26838 records.
+2026-12-05 03:26:58,304 [INFO] Creating business unit views...
+2026-12-05 03:26:58,333 [INFO] Views successfully created (`vw_bi_purchase_m_kitchen`, `vw_bi_purchase_m_trading`, `vw_bi_purchase_shwezay`).
+2026-12-05 03:26:58,334 [INFO] ETL sync process completed successfully.
+2026-12-05 03:26:58,334 [INFO] Database connection closed.
+==================================================
+Pipeline completed successfully at Sat Dec  5 03:26:58 UTC 2026!
+==================================================
+==================================================
+Starting Daily BI Database Pipeline: Sun Dec  6 02:00:01 UTC 2026
+==================================================
+Traceback (most recent call last):
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 323, in _open_connection
+    self._cmysql.connect(**cnx_kwargs)
+_mysql_connector.MySQLInterfaceError: Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/pooling.py", line 322, in connect
+    return CMySQLConnection(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 140, in __init__
+    self.connect(**kwargs)
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/abstracts.py", line 1363, in connect
+    self._open_connection()
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 328, in _open_connection
+    raise get_mysql_exception(
+mysql.connector.errors.ProgrammingError: 1045 (28000): Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)
+Running update_products_in_db.py...
+Starting batch update from ID 1 to 500000 (Chunk Size: 5000)...
+[Error] Database ချိတ်ဆက်မှု မအောင်မြင်ပါ: (1045, "Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)")
+Traceback (most recent call last):
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 323, in _open_connection
+    self._cmysql.connect(**cnx_kwargs)
+_mysql_connector.MySQLInterfaceError: Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/pooling.py", line 322, in connect
+    return CMySQLConnection(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 140, in __init__
+    self.connect(**kwargs)
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/abstracts.py", line 1363, in connect
+    self._open_connection()
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 328, in _open_connection
+    raise get_mysql_exception(
+mysql.connector.errors.ProgrammingError: 1045 (28000): Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)
+Running etl_master_catalog.py...
+2026-12-06 02:00:02,959 [ERROR] Database connection failed: (1045, "Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)")
+Running etl_purchase_bi.py...
+2026-12-06 02:00:03,371 [ERROR] Database connection failed: (1045, "Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)")
+==================================================
+Pipeline completed successfully at Sun Dec  6 02:00:03 UTC 2026!
+==================================================
+==================================================
+Starting Daily BI Database Pipeline: Mon Dec  7 02:00:01 UTC 2026
+==================================================
+Traceback (most recent call last):
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 323, in _open_connection
+    self._cmysql.connect(**cnx_kwargs)
+_mysql_connector.MySQLInterfaceError: Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/pooling.py", line 322, in connect
+    return CMySQLConnection(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 140, in __init__
+    self.connect(**kwargs)
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/abstracts.py", line 1363, in connect
+    self._open_connection()
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 328, in _open_connection
+    raise get_mysql_exception(
+mysql.connector.errors.ProgrammingError: 1045 (28000): Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)
+Running update_products_in_db.py...
+Starting batch update from ID 1 to 500000 (Chunk Size: 5000)...
+[Error] Database ချိတ်ဆက်မှု မအောင်မြင်ပါ: (1045, "Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)")
+Traceback (most recent call last):
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 323, in _open_connection
+    self._cmysql.connect(**cnx_kwargs)
+_mysql_connector.MySQLInterfaceError: Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/pooling.py", line 322, in connect
+    return CMySQLConnection(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 140, in __init__
+    self.connect(**kwargs)
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/abstracts.py", line 1363, in connect
+    self._open_connection()
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 328, in _open_connection
+    raise get_mysql_exception(
+mysql.connector.errors.ProgrammingError: 1045 (28000): Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)
+Running etl_master_catalog.py...
+2026-12-07 02:00:03,301 [ERROR] Database connection failed: (1045, "Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)")
+Running etl_purchase_bi.py...
+2026-12-07 02:00:03,669 [ERROR] Database connection failed: (1045, "Access denied for user 'kmkyaw'@'188.166.249.72' (using password: YES)")
+==================================================
+Pipeline completed successfully at Mon Dec  7 02:00:03 UTC 2026!
+==================================================
+==================================================
+Starting Daily BI Database Pipeline: Tue Dec  8 02:00:01 UTC 2026
+==================================================
+Terminated
+Running update_products_in_db.py...
+Starting batch update from ID 1 to 500000 (Chunk Size: 5000)...
+[Success] Chunk (1 to 5000) processed in 48.73s | Rows Updated: 0
+[Success] Chunk (5001 to 10000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (10001 to 15000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (15001 to 20000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (20001 to 25000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (25001 to 30000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (30001 to 35000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (35001 to 40000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (40001 to 45000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (45001 to 50000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (50001 to 55000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (55001 to 60000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (60001 to 65000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (65001 to 70000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (70001 to 75000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (75001 to 80000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (80001 to 85000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (85001 to 90000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (90001 to 95000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (95001 to 100000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (100001 to 105000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (105001 to 110000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (110001 to 115000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (115001 to 120000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (120001 to 125000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (125001 to 130000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (130001 to 135000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (135001 to 140000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (140001 to 145000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (145001 to 150000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (150001 to 155000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (155001 to 160000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (160001 to 165000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (165001 to 170000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (170001 to 175000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (175001 to 180000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (180001 to 185000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (185001 to 190000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (190001 to 195000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (195001 to 200000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (200001 to 205000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (205001 to 210000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (210001 to 215000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (215001 to 220000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (220001 to 225000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (225001 to 230000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (230001 to 235000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (235001 to 240000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (240001 to 245000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (245001 to 250000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (250001 to 255000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (255001 to 260000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (260001 to 265000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (265001 to 270000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (270001 to 275000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (275001 to 280000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (280001 to 285000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (285001 to 290000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (290001 to 295000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (295001 to 300000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (300001 to 305000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (305001 to 310000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (310001 to 315000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (315001 to 320000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (320001 to 325000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (325001 to 330000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (330001 to 335000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (335001 to 340000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (340001 to 345000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (345001 to 350000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (350001 to 355000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (355001 to 360000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (360001 to 365000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (365001 to 370000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (370001 to 375000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (375001 to 380000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (380001 to 385000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (385001 to 390000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (390001 to 395000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (395001 to 400000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (400001 to 405000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (405001 to 410000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (410001 to 415000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (415001 to 420000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (420001 to 425000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (425001 to 430000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (430001 to 435000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (435001 to 440000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (440001 to 445000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (445001 to 450000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (450001 to 455000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (455001 to 460000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (460001 to 465000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (465001 to 470000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (470001 to 475000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (475001 to 480000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (480001 to 485000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (485001 to 490000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (490001 to 495000) processed in 0.00s | Rows Updated: 0
+[Success] Chunk (495001 to 500000) processed in 0.00s | Rows Updated: 0
+
+All batch updates completed successfully!
+Database connection closed.
+Traceback (most recent call last):
+  File "<string>", line 20, in <module>
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/cursor_cext.py", line 319, in _execute_iter
+    if not self.nextset():
+           ^^^^^^^^^^^^^^
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/cursor_cext.py", line 636, in nextset
+    if not self._cnx.next_result():
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/k_workspace/projects/automation_scripts_mm/venv/lib/python3.12/site-packages/mysql/connector/connection_cext.py", line 520, in next_result
+    return self._cmysql.next_result()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_mysql_connector.MySQLInterfaceError: Unknown column 'fs.master_product_name' in 'field list'
+Running etl_master_catalog.py...
+2026-12-08 03:31:14,076 [INFO] Master catalog ETL sync process started...
+2026-12-08 03:31:14,091 [INFO] Table `bi_master_catalog` successfully truncated.
+2026-12-08 03:31:19,374 [INFO] Master catalog successfully loaded with 22490 records.
+2026-12-08 03:31:19,374 [INFO] Creating business unit catalog views...
+2026-12-08 03:31:19,482 [INFO] Catalog views successfully created (`vw_bi_catalog_m_kitchen`, `vw_bi_catalog_m_trading`, `vw_bi_catalog_shwezay`).
+2026-12-08 03:31:19,483 [INFO] Master catalog ETL sync process completed successfully.
+2026-12-08 03:31:19,483 [INFO] Database connection closed.
+Running etl_purchase_bi.py...
+2026-12-08 03:31:19,650 [INFO] ETL sync process started...
+2026-12-08 03:31:19,676 [INFO] Table `bi_daily_purchase_records` successfully truncated.
+2026-12-08 03:31:21,325 [INFO] Master table successfully loaded with 26991 records.
+2026-12-08 03:31:21,325 [INFO] Creating business unit views...
+2026-12-08 03:31:21,380 [INFO] Views successfully created (`vw_bi_purchase_m_kitchen`, `vw_bi_purchase_m_trading`, `vw_bi_purchase_shwezay`).
+2026-12-08 03:31:21,381 [INFO] ETL sync process completed successfully.
+2026-12-08 03:31:21,381 [INFO] Database connection closed.
+==================================================
+Pipeline completed successfully at Tue Dec  8 03:31:21 UTC 2026!
+==================================================
