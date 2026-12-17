@@ -1,2 +1,7 @@
 
 mysql-to-sheet-502710-a1c9868da055.json
+# Data exports, logs, and sync state files (all subdirectories)
+*.csv
+*.log
+*.sync
+logs/
