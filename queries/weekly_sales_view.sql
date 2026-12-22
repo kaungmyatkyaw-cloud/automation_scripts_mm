@@ -38,9 +38,6 @@ GROUP BY
     business_unit_branch
 ORDER BY yw, month_num;
 
-select * from vw_weekly_bu_sales_summary
-order by month_num desc;
-
 
 
 
