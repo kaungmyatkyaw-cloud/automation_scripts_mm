@@ -249,3 +249,19 @@ ORDER BY source_type;
 SQL
 
 log "ETL & summary completed successfully."
+
+# ==============================================================================
+# Step 3: Refresh Sales ABC & Replenishment Views
+# ==============================================================================
+ABC_RPNM_SQL="${SCRIPT_DIR}/queries/sales_abc_n_rpnm_vw.sql"
+
+if [[ ! -f "${ABC_RPNM_SQL}" ]]; then
+    log "ERROR: SQL file not found at: ${ABC_RPNM_SQL}"
+    exit 1
+fi
+
+log "Executing ${ABC_RPNM_SQL}..."
+"${MYSQL_CMD[@]}" --batch --raw "${BI_DB_NAME}" < "${ABC_RPNM_SQL}" >> "${LOG_FILE}" 2>&1
+log "Executed sales_abc_n_rpnm_vw.sql successfully."
+
+log "ETL & summary completed successfully."
