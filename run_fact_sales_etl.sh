@@ -260,7 +260,7 @@ if [[ ! -f "${ABC_RPNM_SQL}" ]]; then
     exit 1
 fi
 
-log "Executing ${ABC_RPNM_SQL}..."
+log "Executing ${ABC_RPNM_SQL} against ${DAS_DB_NAME}..."
 "${MYSQL_CMD[@]}" --batch --raw "${DAS_DB_NAME}" < "${ABC_RPNM_SQL}" >> "${LOG_FILE}" 2>&1
 log "Executed sales_abc_n_rpnm_vw.sql successfully."
 
