@@ -1,3 +1,11 @@
+truncate TABLE bi_database.branches;
+INSERT INTO bi_database.branches
+SELECT * FROM `das-db`.branches;
+
+truncate TABLE bi_database.warehouses;
+INSERT INTO bi_database.warehouses
+SELECT * FROM `das-db`.warehouses;
+
 CREATE OR REPLACE VIEW bi_database.vw_weekly_bu_sales_summary AS
 WITH base_sales AS (
     SELECT 
