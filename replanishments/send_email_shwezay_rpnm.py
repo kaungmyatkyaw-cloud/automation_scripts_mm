@@ -1,30 +1,25 @@
-import io
 import os
 import smtplib
-import time
 import warnings
 from datetime import datetime
 from email import encoders
 from email.mime.base import MIMEBase
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from pathlib import Path
 from typing import Optional
 
-# Google Sheets Imports
 import gspread
 import pandas as pd
 import pymysql
 from dotenv import load_dotenv
 from google.oauth2.service_account import Credentials
-from pathlib import Path
-from dotenv import load_dotenv
 
 # ==========================================
 # 0. INITIAL SETTINGS & ENVIRONMENT SETUP
 # ==========================================
 warnings.filterwarnings("ignore", category=UserWarning, module="pandas")
 warnings.filterwarnings("ignore", category=UserWarning, module="pandas.io.sql")
-load_dotenv()
 
 CURRENT_DIR = Path(__file__).resolve().parent
 ENV_FILE_PATH = CURRENT_DIR.parent / ".env"
@@ -34,6 +29,11 @@ if not ENV_FILE_PATH.exists():
 
 load_dotenv(dotenv_path=ENV_FILE_PATH, override=True)
 
+TESTING_MODE = False
+ENABLE_GOOGLE_SHEET_SYNC = True
+EXPORT_DIR = CURRENT_DIR / "exports"
+EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+
 # MySQL Configuration
 DB_HOST = os.getenv("BI_DB_HOST", "")
 DB_PORT = int(os.getenv("BI_DB_PORT", 25060))
@@ -41,97 +41,94 @@ DB_USER = os.getenv("BI_DB_USER", "kgmyatkyaw")
 DB_PASS = os.getenv("BI_DB_PASS", "")
 DB_NAME = os.getenv("BI_DB_NAME", "bi_database")
 
-# Google Sheet Configuration
-GOOGLE_SHEET_ID = "1B9kBhu6Ebu7Yw2j2PKTFsXQ6K3e6RhAgO8fHRCFP2g4"
+VIEW_NAME = "bi_database.vw_shwezay_all_stores_inventory_v"
+
+# Google Sheet Configuration (matches .env)
+GOOGLE_SHEET_ID = os.getenv(
+    "SHWEZAY_REPLANISHMENT_SPREADSHEET_ID",
+    "1jBPzWQ49Ls7TGgTVxamUQ1p9WDarNCt9wqvBzeFPQgg",
+)
 SERVICE_ACCOUNT_FILE = os.path.join(CURRENT_DIR, "service_account_update.json")
 
-# Multi-Branch Mapping Configuration with Display Names
+# Multi-Branch Mapping Configuration
 BRANCH_CONFIG = {
     "npt": {
         "b_id": "2d393763-d5c7-42be-b345-84b7be787f10",
         "display": "Shwe Zay NPT",
-        "env_key": "shwezay_npt",
+        "env_key": "shwezay_npt",  # .env မှာ ထည့်ပြီးရင် အလိုအလျောက် ဖတ်မယ်
+        "split_by_branch": False,
     },
     "ygn": {
         "b_id": "ac4dd67c-738e-4dfe-a475-fc65f2a9ca08",
         "display": "Shwe Zay YGN",
         "env_key": "shwezay_ygn",
+        "split_by_branch": False,
     },
     "kpg": {
         "b_id": "1eb52cc2-7a34-43d8-b646-67cc60402916",
         "display": "Shwe Zay KPG",
         "env_key": "shwezay_kpg",
+        "split_by_branch": False,
     },
 }
 
-# Email Configuration
+# Email Configuration (.env variables)
 SENDER_EMAIL = os.getenv("SMTP_SENDER_EMAIL", "")
 SENDER_PASSWORD = os.getenv("SMTP_SENDER_PASSWORD", "")
 
-cc_receivers_raw = os.getenv("shwezay_emails", "")
-CC_EMAILS = [
-    email.strip() for email in cc_receivers_raw.split(",") if email.strip()
-]
+
+def parse_email_list(raw_value: str) -> list:
+    return [item.strip() for item in raw_value.split(",") if item.strip()]
+
+
+COMMON_EMAILS = parse_email_list(os.getenv("shwezay_email", ""))
+CC_EMAILS = parse_email_list(os.getenv("cccccc", ""))
 
 # COLOR PALETTE FOR REPLENISHMENT STATUS
-COLOR_SHORTAGE = "#ef4444"  # Red
-COLOR_URGENT = "#f97316"  # Orange
-COLOR_IDENTIFIED = "#10b981"  # Green
-COLOR_NO_NEED = "#64748b"  # Slate Gray
+COLOR_SHORTAGE = "#ef4444"
+COLOR_URGENT = "#f97316"
+COLOR_IDENTIFIED = "#10b981"
+COLOR_NO_NEED = "#64748b"
 COLOR_PRIMARY = "#004b87"
 
 
 # ==========================================
-# HELPER FUNCTION: GET DYNAMIC RECEIVERS BY REGION
+# HELPER FUNCTIONS
 # ==========================================
 def get_receivers_for_branch(branch_env_key: str) -> list:
-    """Combines common shwezay_email with region-specific email addresses from .env"""
-    common_emails_raw = os.getenv("cccccc", "")
-    region_emails_raw = os.getenv(branch_env_key, "")
-
-    common_emails = [
-        email.strip() for email in common_emails_raw.split(",") if email.strip()
-    ]
-    region_emails = [
-        email.strip() for email in region_emails_raw.split(",") if email.strip()
-    ]
-
-    # Combine and remove duplicates while preserving order
-    combined_emails = list(dict.fromkeys(common_emails + region_emails))
-    return combined_emails
+    """Combines shwezay_email and branch-specific env variable from .env."""
+    branch_emails = parse_email_list(os.getenv(branch_env_key, ""))
+    combined = list(dict.fromkeys(COMMON_EMAILS + branch_emails))
+    return combined
 
 
-# ==========================================
-# HELPER FUNCTION: GET MYSQL QUERY FROM VIEW
-# ==========================================
-def get_replenishment_query(business_id: str) -> str:
-    """Queries directly from the optimized view vw_shwezay_all_stores_inventory_v"""
+def get_replenishment_query(
+    business_id: str, branch_id: Optional[int] = None
+) -> str:
+    """Queries directly from vw_shwezay_all_stores_inventory_v."""
+    branch_filter = f" AND branch_id = {branch_id}" if branch_id is not None else ""
     return f"""
-    SELECT * 
-    FROM vw_shwezay_all_stores_inventory_v 
-    WHERE business_id = '{business_id}'
+    SELECT *
+    FROM {VIEW_NAME}
+    WHERE business_id = '{business_id}'{branch_filter}
     ORDER BY weekly_revenue_loss DESC;
     """
 
 
-# ==========================================
-# HELPER FUNCTION: GET ALERT STYLING
-# ==========================================
 def get_alert_style(alert_status: str) -> tuple:
-    """Returns background and text color matching the table alert column badges."""
     if alert_status == "OK":
-        return "#e6f4ea", "#137333"  # Green
-    elif "Orange" in alert_status or "Near Expiry" in alert_status:
-        return "#feefe3", "#b06000"  # Orange
-    else:
-        return "#fce8e6", "#c5221f"  # Red
+        return "#e6f4ea", "#137333"
+    if "Orange" in alert_status or "Near Expiry" in alert_status:
+        return "#feefe3", "#b06000"
+    return "#fce8e6", "#c5221f"
 
 
-# ==========================================
-# HELPER FUNCTION: UPLOAD TO GOOGLE SHEETS
-# ==========================================
 def update_google_sheet(df: pd.DataFrame, store_display_name: str):
-    """Updates Google Sheet with 1 sheet per store, excluding cost/margin columns and converting dates to string"""
+    """Updates Google Sheet with 1 sheet per store, excluding cost/margin columns."""
+    if not ENABLE_GOOGLE_SHEET_SYNC:
+        print(f"⏭️ Google Sheet sync disabled for [{store_display_name}].")
+        return
+
     if not os.path.exists(SERVICE_ACCOUNT_FILE):
         print(
             f"⚠️ Service account file not found at {SERVICE_ACCOUNT_FILE}. Skipping Google Sheet update."
@@ -150,7 +147,6 @@ def update_google_sheet(df: pd.DataFrame, store_display_name: str):
 
         spreadsheet = client.open_by_key(GOOGLE_SHEET_ID)
 
-        # Columns to exclude as per request
         excluded_cols = [
             "last_purchase_cost",
             "actual_margin_amount",
@@ -162,7 +158,6 @@ def update_google_sheet(df: pd.DataFrame, store_display_name: str):
             errors="ignore",
         ).copy()
 
-        # Convert datetime/date objects to string
         for col in sheet_df.select_dtypes(
             include=["object", "datetime64", "datetimetz"]
         ).columns:
@@ -170,22 +165,20 @@ def update_google_sheet(df: pd.DataFrame, store_display_name: str):
                 sheet_df[col].astype(str).replace(["NaT", "None", "nan"], "")
             )
 
-        # Select worksheet or create if not exists
+        sheet_title = store_display_name[:100]
         try:
-            worksheet = spreadsheet.worksheet(store_display_name)
+            worksheet = spreadsheet.worksheet(sheet_title)
             worksheet.clear()
         except gspread.exceptions.WorksheetNotFound:
             worksheet = spreadsheet.add_worksheet(
-                title=store_display_name, rows=1000, cols=30
+                title=sheet_title, rows=1000, cols=30
             )
 
         data_to_upload = [
             sheet_df.columns.tolist()
         ] + sheet_df.fillna("").values.tolist()
         worksheet.update(data_to_upload)
-        print(
-            f"✅ Google Sheet updated successfully for [{store_display_name}]!"
-        )
+        print(f"✅ Google Sheet updated successfully for [{sheet_title}]!")
 
     except Exception as e:
         print(
@@ -193,9 +186,6 @@ def update_google_sheet(df: pd.DataFrame, store_display_name: str):
         )
 
 
-# ==========================================
-# HELPER FUNCTION: BUILD & SEND REPLENISHMENT EMAIL
-# ==========================================
 def send_replenishment_email(
     df: pd.DataFrame,
     store_display_name: str,
@@ -207,42 +197,72 @@ def send_replenishment_email(
     cc_receivers: Optional[list] = None,
 ):
     if df.empty:
+        print(f"⚠️ DataFrame for {store_display_name} is empty. Skipping email.")
+        return
+
+    if not receivers:
         print(
-            f"⚠️ Replenishment DataFrame for {store_display_name} is empty. Skipping email."
+            f"⚠️ No receiver emails found in .env for {store_display_name}. Skipping email."
         )
         return
 
-    cc_list = cc_receivers if cc_receivers is not None else []
+    cc_list = list(dict.fromkeys(cc_receivers or []))
+    cc_list = [addr for addr in cc_list if addr not in receivers]
 
-    # Filter out "No need" (mapping to stock_status column from view)
     needed_df = df[
         df["stock_status"].str.contains(
             "Shortage|Urgent need|Identified need",
             case=False,
             regex=True,
+            na=False,
         )
     ].copy()
+    needed_df = needed_df.sort_values(by="weekly_revenue_loss", ascending=False)
 
-    # Sort explicitly by weekly_revenue_loss descending
-    needed_df = needed_df.sort_values(
-        by="weekly_revenue_loss", ascending=False
-    )
-
-    # ---------------------------------------------------------
-    # SECTION 1: CALCULATIONS & SUMMARIES
-    # ---------------------------------------------------------
     shortage_count = len(
-        df[df["stock_status"].str.contains("Shortage", case=False)]
+        df[df["stock_status"].str.contains("Shortage", case=False, na=False)]
     )
     urgent_count = len(
-        df[df["stock_status"].str.contains("Urgent need", case=False)]
+        df[df["stock_status"].str.contains("Urgent need", case=False, na=False)]
     )
     identified_count = len(
-        df[df["stock_status"].str.contains("Identified need", case=False)]
+        df[
+            df["stock_status"].str.contains(
+                "Identified need", case=False, na=False
+            )
+        ]
     )
     total_propositions = len(needed_df)
 
-    # Masterdata Alert Status Counts
+    branch_summary_html = ""
+    if "branch_name" in df.columns or "warehouse_name" in df.columns:
+        group_cols = [
+            c for c in ["branch_name", "warehouse_name"] if c in df.columns
+        ]
+        branch_grp = (
+            needed_df.groupby(group_cols, dropna=False)
+            .agg(skus=("sku", "count"), rev_loss=("weekly_revenue_loss", "sum"))
+            .reset_index()
+        )
+        if not branch_grp.empty:
+            chips = []
+            for _, b_row in branch_grp.iterrows():
+                b_label = (
+                    " / ".join(
+                        str(b_row[c]) for c in group_cols if pd.notnull(b_row[c])
+                    )
+                    or "Default Branch"
+                )
+                chips.append(
+                    f"<span style='display:inline-block; background:#e2e8f0; color:#0f172a; "
+                    f"padding:3px 8px; border-radius:4px; font-size:11.5px; margin:2px 4px 2px 0;'>"
+                    f"<b>{b_label}</b>: {int(b_row['skus'])} SKUs (MMK {b_row['rev_loss']:,.0f})</span>"
+                )
+            branch_summary_html = (
+                f"<div style='margin-bottom:14px; font-size:12px; color:#334155;'>"
+                f"<b>Branches / Warehouses Included:</b> {''.join(chips)}</div>"
+            )
+
     alerts_df = df[df["MasterdataAlert"] != "OK"]
     alert_counts = alerts_df["MasterdataAlert"].value_counts()
 
@@ -268,37 +288,29 @@ def send_replenishment_email(
             f": <b>All Masterdata OK (0 Alerts)</b></li>"
         )
 
-    # Total Weekly Revenue Loss & Loss Margin % Calculation
     loss_skus_df = needed_df[needed_df["weekly_revenue_loss"] > 0]
     total_loss_skus = len(loss_skus_df)
     total_loss_amount = needed_df["weekly_revenue_loss"].sum()
     total_margin_loss_amount = needed_df["weekly_margin_loss"].sum()
+    margin_pct_str = (
+        f"{(total_margin_loss_amount / total_loss_amount) * 100:.1f}%"
+        if total_loss_amount > 0
+        else "0.0%"
+    )
 
-    # Calculate Total Loss Margin % (Safeguard against division by zero)
-    if total_loss_amount > 0:
-        total_loss_margin_pct = (total_margin_loss_amount / total_loss_amount) * 100
-        margin_pct_str = f"{total_loss_margin_pct:.1f}%"
-    else:
-        margin_pct_str = "0.0%"
-
-    # ---------------------------------------------------------
-    # SECTION 2: TABLE ROWS GENERATION
-    # ---------------------------------------------------------
     table_rows_html = ""
-    for idx, row in needed_df.iterrows():
-        status_text = row["stock_status"]
+    for _, row in needed_df.iterrows():
+        status_text = str(row.get("stock_status", ""))
         if "Shortage" in status_text:
-            badge_color = COLOR_SHORTAGE
-            clean_status = "Shortage"
+            badge_color, clean_status = COLOR_SHORTAGE, "Shortage"
         elif "Urgent" in status_text:
-            badge_color = COLOR_URGENT
-            clean_status = "Urgent need"
+            badge_color, clean_status = COLOR_URGENT, "Urgent need"
         else:
-            badge_color = COLOR_IDENTIFIED
-            clean_status = "Identified need"
+            badge_color, clean_status = COLOR_IDENTIFIED, "Identified need"
 
         alert_status = row.get("MasterdataAlert", "OK")
-        alert_bg, alert_color = get_alert_style(alert_status)
+        alert_bg, alert_color = get_alert_style(str(alert_status))
+        branch_text = str(row.get("branch_name") or row.get("warehouse_name") or "-")
 
         last_cost = (
             f"{row['last_purchase_cost']:,.0f}"
@@ -329,32 +341,26 @@ def send_replenishment_email(
         table_rows_html += f"""
         <tr>
             <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap;">
-                <span style="background-color: {badge_color}; color: white; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 11px;">
-                    {clean_status}
-                </span>
+                <span style="background-color: {badge_color}; color: white; padding: 3px 8px; border-radius: 4px; font-weight: bold; font-size: 11px;">{clean_status}</span>
             </td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; color:#334155;">{branch_text}</td>
             <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; font-weight: 600;">{row['sku']}</td>
             <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0;">{row['product_name']}</td>
             <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: right;">{row['total_stock']:,.0f}</td>
             <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: right;">{row['avg_weekly_sales']:,.2f}</td>
-            <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: bold; color: #004b87;">
-                {row['recommended_replenishment_qty']:,.0f}
-            </td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: bold; color: #004b87;">{row['recommended_replenishment_qty']:,.0f}</td>
             <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: bold; color: #dc2626;">{rev_loss}</td>
             <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: bold; color: #d97706;">{mgn_loss}</td>
             <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: right;">{row['standard_selling_price']:,.0f}</td>
             <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: right; color: #64748b;">{last_cost}</td>
             <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 600;">{margin_amt}</td>
             <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap;">
-                <span style="background-color: {alert_bg}; color: {alert_color}; padding: 3px 6px; border-radius: 4px; font-weight: bold; font-size: 10px;">
-                    {alert_status}
-                </span>
+                <span style="background-color: {alert_bg}; color: {alert_color}; padding: 3px 6px; border-radius: 4px; font-weight: bold; font-size: 10px;">{alert_status}</span>
             </td>
             <td style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 600; color: #16a34a;">{margin_pct}</td>
         </tr>
         """
 
-    # Email Subject
     email_subject = (
         f"Shwe Zay {store_code.upper()} report - Replenishment - {date_str}"
     )
@@ -365,91 +371,17 @@ def send_replenishment_email(
       <head>
         <meta charset="utf-8">
         <style>
-          body {{
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            color: #1e293b;
-            line-height: 1.5;
-            background-color: #f1f5f9;
-            margin: 0;
-            padding: 10px;
-          }}
-          .container {{
-            width: 100%;
-            max-width: 100%;
-            margin: 0 auto;
-            background-color: #ffffff;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-            box-sizing: border-box;
-          }}
-          .header {{
-            border-bottom: 3px solid #004b87;
-            padding-bottom: 12px;
-            margin-bottom: 20px;
-          }}
-          .header h2 {{
-            color: #004b87;
-            margin: 0;
-            font-size: 22px;
-            font-weight: 700;
-          }}
-          .summary-card {{
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 16px;
-            margin-bottom: 24px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-          }}
-          .summary-box {{
-            flex: 1;
-            min-width: 240px;
-          }}
-          .summary-box-bordered {{
-            flex: 1;
-            min-width: 240px;
-            border-left: 2px solid #e2e8f0;
-            padding-left: 20px;
-          }}
-          .section-title {{
-            color: #004b87;
-            font-size: 16px;
-            font-weight: 700;
-            margin-top: 24px;
-            margin-bottom: 12px;
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 6px;
-          }}
-          .table-responsive {{
-            width: 100%;
-            overflow-x: auto;
-          }}
-          table.styled-table {{
-            border-collapse: collapse;
-            width: 100%;
-            font-size: 12px;
-            margin-bottom: 20px;
-          }}
-          table.styled-table th {{
-            background-color: #004b87;
-            color: #ffffff;
-            padding: 10px 10px;
-            text-align: left;
-            font-weight: 600;
-            white-space: nowrap;
-          }}
-          .formula-box {{
-            background-color: #f0f7ff;
-            border-left: 4px solid #004b87;
-            padding: 14px 16px;
-            font-size: 12.5px;
-            color: #334155;
-            margin-top: 30px;
-            border-radius: 0 6px 6px 0;
-          }}
+          body {{ font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; background-color: #f1f5f9; margin: 0; padding: 10px; }}
+          .container {{ width: 100%; background-color: #ffffff; border-radius: 8px; padding: 20px; box-sizing: border-box; }}
+          .header {{ border-bottom: 3px solid #004b87; padding-bottom: 12px; margin-bottom: 20px; }}
+          .header h2 {{ color: #004b87; margin: 0; font-size: 22px; }}
+          .summary-card {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 16px; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 20px; }}
+          .summary-box {{ flex: 1; min-width: 240px; }}
+          .summary-box-bordered {{ flex: 1; min-width: 240px; border-left: 2px solid #e2e8f0; padding-left: 20px; }}
+          .section-title {{ color: #004b87; font-size: 16px; font-weight: 700; margin-top: 24px; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }}
+          .table-responsive {{ width: 100%; overflow-x: auto; }}
+          table.styled-table {{ border-collapse: collapse; width: 100%; font-size: 12px; }}
+          table.styled-table th {{ background-color: #004b87; color: #ffffff; padding: 10px; text-align: left; white-space: nowrap; }}
         </style>
       </head>
       <body>
@@ -457,67 +389,44 @@ def send_replenishment_email(
           <div class="header">
             <h2>{store_display_name} Replenishment Report</h2>
           </div>
-
-          <!-- SECTION 1: WEEKLY REPLENISHMENT SUMMARY -->
           <div class="section-title">1. Weekly Replenishment Summary</div>
           <div class="summary-card">
-            
-            <!-- Stock Status Breakdown -->
             <div class="summary-box">
-              <b style="color: #004b87; font-size: 13.5px;">📦 Stock Status Overview</b>
-              <ul style="margin: 8px 0 0 0; padding-left: 18px; font-size: 13px; list-style-type: square;">
-                <li style="color: {COLOR_SHORTAGE}; margin-bottom: 4px;">
-                  🚨 <b>Shortage:</b> <span style="color: #1e293b; font-weight: 600;">{shortage_count} SKUs</span>
-                </li>
-                <li style="color: {COLOR_URGENT}; margin-bottom: 4px;">
-                  ⚠️ <b>Urgent need:</b> <span style="color: #1e293b; font-weight: 600;">{urgent_count} SKUs</span>
-                </li>
-                <li style="color: {COLOR_IDENTIFIED};">
-                  ✅ <b>Identified need:</b> <span style="color: #1e293b; font-weight: 600;">{identified_count} SKUs</span>
-                </li>
+              <b style="color: #004b87;">📦 Stock Status Overview</b>
+              <ul style="margin: 8px 0 0 0; padding-left: 18px; font-size: 13px;">
+                <li style="color: {COLOR_SHORTAGE};">🚨 <b>Shortage:</b> <span style="color: #1e293b;">{shortage_count} SKUs</span></li>
+                <li style="color: {COLOR_URGENT};">⚠️ <b>Urgent need:</b> <span style="color: #1e293b;">{urgent_count} SKUs</span></li>
+                <li style="color: {COLOR_IDENTIFIED};">✅ <b>Identified need:</b> <span style="color: #1e293b;">{identified_count} SKUs</span></li>
               </ul>
             </div>
-
-            <!-- Total Revenue Loss Summary -->
             <div class="summary-box-bordered">
-              <b style="color: #004b87; font-size: 13.5px;">💰 Total Weekly Revenue Loss</b>
-              <div style="margin-top: 8px;">
-                <p style="margin: 0; color: #dc2626; font-weight: 800; font-size: 18px;">
-                  MMK {total_loss_amount:,.0f}
-                </p>
-                <p style="margin: 4px 0 0 0; color: #d97706; font-weight: 700; font-size: 13px;">
-                  Weekly Margin Loss: MMK {total_margin_loss_amount:,.0f} ({margin_pct_str})
-                </p>
-                <p style="margin: 4px 0 0 0; color: #64748b; font-size: 12px; font-weight: 600;">
-                  Impacts <b>{total_loss_skus} SKUs</b> needing action
-                </p>
-              </div>
+              <b style="color: #004b87;">💰 Total Weekly Revenue Loss</b>
+              <p style="margin: 8px 0 0 0; color: #dc2626; font-weight: 800; font-size: 18px;">MMK {total_loss_amount:,.0f}</p>
+              <p style="margin: 4px 0 0 0; color: #d97706; font-weight: 700; font-size: 13px;">Weekly Margin Loss: MMK {total_margin_loss_amount:,.0f} ({margin_pct_str})</p>
+              <p style="margin: 4px 0 0 0; color: #64748b; font-size: 12px;">Impacts <b>{total_loss_skus} SKUs</b> needing action</p>
             </div>
-
-            <!-- Alert Status Summary -->
             <div class="summary-box-bordered">
-              <b style="color: #004b87; font-size: 13.5px;">🚨 Alert Status Summary</b>
+              <b style="color: #004b87;">🚨 Alert Status Summary</b>
               <ul style="margin: 8px 0 0 0; padding-left: 0; font-size: 12.5px; list-style: none;">
                 {alert_summary_html}
               </ul>
             </div>
-
           </div>
-
-          <!-- SECTION 2: DETAILED REPLENISHMENT PROPOSITIONS -->
-          <div class="section-title">2. Detailed Replenishment Propositions ({total_propositions} SKUs - Sorted by Weekly Revenue Loss)</div>
+          {branch_summary_html}
+          <div class="section-title">2. Detailed Replenishment Propositions ({total_propositions} SKUs)</div>
           <div class="table-responsive">
             <table class="styled-table">
               <thead>
                 <tr>
                   <th>Status</th>
+                  <th>Branch / WH</th>
                   <th>SKU</th>
                   <th>Product Name</th>
                   <th style="text-align: right;">Current Stock</th>
                   <th style="text-align: right;">Avg Sales/Wk</th>
                   <th style="text-align: right;">Rec. Order Qty</th>
-                  <th style="text-align: right; color: #f87171;">Weekly Rev. Loss</th>
-                  <th style="text-align: right; color: #fbbf24;">Weekly Margin Loss</th>
+                  <th style="text-align: right;">Weekly Rev. Loss</th>
+                  <th style="text-align: right;">Weekly Margin Loss</th>
                   <th style="text-align: right;">Selling Price</th>
                   <th style="text-align: right;">Last Cost</th>
                   <th style="text-align: right;">Margin (MMK)</th>
@@ -530,22 +439,6 @@ def send_replenishment_email(
               </tbody>
             </table>
           </div>
-
-          <!-- BOTTOM SECTION: FORMULA & CALCULATION LOGIC -->
-          <div class="formula-box">
-            <b style="color: #004b87; font-size: 13.5px;">📐 Calculation Rules & Formulas (For Reference)</b><br/><br/>
-            1. <b>Avg Weekly Sales:</b> <code>Total Sales Qty (Last 28 Days) ÷ 4</code><br/>
-            2. <b>Weeks of Supply (WOS):</b> <code>Total Current Stock ÷ Avg Weekly Sales</code><br/>
-            3. <b>Recommended Order Qty:</b> <code>MAX(0, (Avg Weekly Sales × 2) - Total Current Stock)</code><br/>
-            4. <b>Estimated Weekly Losses:</b> <code>Weekly Revenue Loss = Avg Sales/Wk × Selling Price</code> | <code>Weekly Margin Loss = Avg Sales/Wk × Margin Amount</code><br/>
-            5. <b>Gross Margin %:</b> <code>((Selling Price - Last Cost) / Selling Price) × 100</code><br/><br/>
-            <b>📌 Status Rules:</b>
-            <ul>
-                <li><span style="color: {COLOR_SHORTAGE}; font-weight: bold;">Shortage:</span> WOS = 0 & Recommended Qty > 0</li>
-                <li><span style="color: {COLOR_URGENT}; font-weight: bold;">Urgent need:</span> 0 < WOS ≤ 1 & Recommended Qty > 0</li>
-                <li><span style="color: {COLOR_IDENTIFIED}; font-weight: bold;">Identified need:</span> WOS > 1 & Recommended Qty > 0</li>
-            </ul>
-          </div>
         </div>
       </body>
     </html>
@@ -556,40 +449,42 @@ def send_replenishment_email(
     msg["To"] = ", ".join(receivers)
     if cc_list:
         msg["Cc"] = ", ".join(cc_list)
-
     msg["Subject"] = email_subject
     msg.attach(MIMEText(html_body, "html"))
 
-    # Attach CSV Backup
     csv_file_name = f"replenishment_{store_code}_{date_str}.csv"
-    csv_path = os.path.join(CURRENT_DIR, csv_file_name)
+    csv_path = EXPORT_DIR / csv_file_name
     df.to_csv(csv_path, index=False, encoding="utf-8-sig")
 
-    if os.path.exists(csv_path):
-        with open(csv_path, "rb") as attachment:
-            part = MIMEBase("application", "octet-stream")
-            part.set_payload(attachment.read())
-        encoders.encode_base64(part)
-        part.add_header(
-            "Content-Disposition", f"attachment; filename={csv_file_name}"
-        )
-        msg.attach(part)
+    with open(csv_path, "rb") as attachment:
+        part = MIMEBase("application", "octet-stream")
+        part.set_payload(attachment.read())
+    encoders.encode_base64(part)
+    part.add_header("Content-Disposition", f"attachment; filename={csv_file_name}")
+    msg.attach(part)
 
     all_recipients = receivers + cc_list
-
     server = smtplib.SMTP("smtp.gmail.com", 587)
     server.starttls()
     server.login(sender, password)
     server.sendmail(sender, all_recipients, msg.as_string())
     server.quit()
-    print(f"📧 Replenishment Email sent successfully for [{store_display_name}] to {receivers}!")
+    print(
+        f"📧 Email sent for [{store_display_name}] -> To: {receivers} | Cc: {cc_list}"
+    )
 
 
 # ==========================================
 # MAIN EXECUTION PIPELINE
 # ==========================================
 if __name__ == "__main__":
-    print("🔄 Starting ShweZay Multi-Store Replenishment Email Pipeline...")
+    if not SENDER_EMAIL or not SENDER_PASSWORD:
+        raise ValueError(
+            "❌ SMTP_SENDER_EMAIL and SMTP_SENDER_PASSWORD must be set in .env."
+        )
+
+    print("🚀 Starting ShweZay Production Replenishment Email Pipeline...")
+    connection = None
 
     try:
         connection = pymysql.connect(
@@ -603,43 +498,55 @@ if __name__ == "__main__":
 
         current_date_str = datetime.now().strftime("%Y-%m-%d")
 
-        # Iterate through each store (NPT, YGN, KPG)
         for store_code, store_info in BRANCH_CONFIG.items():
             b_id = store_info["b_id"]
             display_name = store_info["display"]
             env_key = store_info["env_key"]
+            split_by_branch = bool(store_info.get("split_by_branch", False))
 
-            # Dynamic Email Receivers Mapping
             branch_receivers = get_receivers_for_branch(env_key)
-
-            print(f"\n🚀 Running Replenishment Pipeline for [{display_name}]...")
+            print(f"\n📦 Processing [{display_name}]...")
 
             sql_query = get_replenishment_query(b_id)
             store_df = pd.read_sql(sql_query, connection)  # type: ignore
 
             if store_df.empty:
-                print(f"⚠️ No inventory/sales data found for [{display_name}].")
+                print(f"⚠️ No data found for [{display_name}].")
                 continue
 
-            # 1. Send Email with regional receivers
-            send_replenishment_email(
-                df=store_df,
-                store_display_name=display_name,
-                store_code=store_code,
-                date_str=current_date_str,
-                sender=SENDER_EMAIL,
-                password=SENDER_PASSWORD,
-                receivers=branch_receivers,
-                cc_receivers=CC_EMAILS,
-            )
-
-            # 2. Update Google Sheet
             update_google_sheet(store_df, display_name)
 
-        connection.close()
-        print(
-            "\n🏁 All Store Replenishment Emails & Google Sheet Updates Processed Successfully!"
-        )
+            if split_by_branch and "branch_id" in store_df.columns:
+                for br_id, br_df in store_df.groupby("branch_id", dropna=False):
+                    br_name = (
+                        str(br_df["branch_name"].iloc[0])
+                        if "branch_name" in br_df.columns
+                        and pd.notnull(br_df["branch_name"].iloc[0])
+                        else f"Branch {br_id}"
+                    )
+                    send_replenishment_email(
+                        df=br_df,
+                        store_display_name=f"{display_name} - {br_name}",
+                        store_code=f"{store_code}_b{br_id}",
+                        date_str=current_date_str,
+                        sender=SENDER_EMAIL,
+                        password=SENDER_PASSWORD,
+                        receivers=branch_receivers,
+                        cc_receivers=CC_EMAILS,
+                    )
+            else:
+                send_replenishment_email(
+                    df=store_df,
+                    store_display_name=display_name,
+                    store_code=store_code,
+                    date_str=current_date_str,
+                    sender=SENDER_EMAIL,
+                    password=SENDER_PASSWORD,
+                    receivers=branch_receivers,
+                    cc_receivers=CC_EMAILS,
+                )
 
-    except Exception as e:
-        print(f"❌ Critical Pipeline Failure: {repr(e)}")
+    finally:
+        if connection is not None:
+            connection.close()
+            print("🔒 MySQL connection closed.")
